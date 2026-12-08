@@ -4,13 +4,13 @@ CREATE TABLE Proveedor (
     Id_proveedor INTEGER PRIMARY KEY,
     Nombre       TEXT NOT NULL UNIQUE,
     Dirección    TEXT NOT NULL UNIQUE,
-    Ciudad       TEXT NOT NULL UNIQUE,
-    Provincia    TEXT NOT NULL UNIQUE
+    Ciudad       TEXT NOT NULL,
+    Provincia    TEXT NOT NULL
 );
 
 CREATE TABLE Pieza (
     Código_pieza INTEGER PRIMARY KEY,
-    Nombre   TEXT NOT NULL UNIQUE,
+    Nombre   TEXT NOT NULL,
     Precio   REAL NOT NULL
 );
 
