@@ -11,11 +11,11 @@ CREATE TABLE Proveedor (
 CREATE TABLE Pieza (
     Código_pieza INTEGER PRIMARY KEY,
     Nombre   TEXT NOT NULL,
-    Precio   REAL NOT NULL
+    Precio   REAL NOT NULL CHECK (Precio > 0),
 );
 
 CREATE TABLE Categoría (
-    Id_categoría INTEGER PRIMARY KEY,
+    Código_categoría INTEGER PRIMARY KEY,
     Nombre       TEXT NOT NULL UNIQUE
 );
 
@@ -31,7 +31,7 @@ CREATE TABLE Mis_pedidos (
     Id_pedido INTEGER PRIMARY KEY,
     Fecha     TEXT NOT NULL,
     Id_producto INTEGER NOT NULL,
-    Cantidad INTEGER NOT NULL,
+    Cantidad INTEGER NOT NULL CHECK (Cantidad > 0),
     Id_proveedor INTEGER NOT NULL,
     FOREIGN KEY (Id_producto) REFERENCES Producto(Id_producto),
     FOREIGN KEY (Id_proveedor) REFERENCES Proveedor(Id_proveedor)
