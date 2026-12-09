@@ -38,8 +38,9 @@ CREATE TABLE Mis_pedidos (
 );
 
 CREATE TABLE Stock (
-    Id_pedido INTEGER PRIMARY KEY,
+    Id_pedido    INTEGER NOT NULL,
     Código_pieza INTEGER NOT NULL,
-    FOREIGN KEY (Id_pedido) REFERENCES Mis_pedidos(Id_pedido),
+    PRIMARY KEY (Id_pedido, Código_pieza),
+    FOREIGN KEY (Id_pedido)    REFERENCES Mis_pedidos(Id_pedido),
     FOREIGN KEY (Código_pieza) REFERENCES Pieza(Código_pieza)
 );
