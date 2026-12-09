@@ -11,7 +11,7 @@ CREATE TABLE Proveedor (
 CREATE TABLE Pieza (
     Código_pieza INTEGER PRIMARY KEY,
     Nombre   TEXT NOT NULL,
-    Precio   REAL NOT NULL CHECK (Precio > 0),
+    Precio   REAL NOT NULL CHECK (Precio > 0)
 );
 
 CREATE TABLE Categoría (
