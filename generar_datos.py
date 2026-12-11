@@ -5,9 +5,147 @@ Utilizo Faker para la generacion de datos ficticios.
 """
 import random
 import sqlite3
+from pathlib import Path
 
 from faker import Faker
 
+# Creamos la conexion con la carpeta data
+def crear_base_datos():
+    ruta_db = Path("data/shoppy.db") # Anteriormente ya habia hecho una prueba 
+
+    ruta_db.parent.mkdir(parents=True, exist_ok=True) # Crea la carpeta data si no existe
+
+    if ruta_db.exists(): # Elimina la base de datos anterior si existe
+        ruta_db.unlink()
+
+    conexion = sqlite3.connect(ruta_db) # Crea una base de datos nueva
+
+
+    with open("sql/01_esquema.sql", "r", encoding="utf-8") as archivo:
+        esquema = archivo.read()
+
+    conexion.executescript(esquema)
+    conexion.close()
+
+# Insertamos datos generados en las tablas correspondientes 
+def insertar_datos(proveedores, categorias, piezas, productos, pedidos, stock):
+
+    conexion = sqlite3.connect("data/shoppy.db")
+    cursor = conexion.cursor()
+
+    cursor.executemany("""
+        INSERT INTO Proveedor
+        (Id_proveedor, Nombre, Dirección, Ciudad, Provincia)
+        VALUES(?, ?, ?, ?, ?)
+    """,
+    [
+        (
+            proveedor["Id_proveedor"],
+            proveedor["Nombre"],
+            proveedor["Dirección"],
+            proveedor["Ciudad"],
+            proveedor["Provincia"]
+        )
+        for proveedor in proveedores
+    ])
+
+    cursor.executemany("""
+        INSERT INTO Categoría
+        VALUES (?, ?)
+    """, 
+    [
+        (
+            categoria["Código_categoria"],
+            categoria["Nombre"]
+        )
+        for categoria in categorias
+    ])
+
+    cursor.executemany("""
+        INSERT INTO Pieza
+        (Código_pieza, Nombre, Precio)
+        VALUES (?, ?, ?)
+    """, 
+    [
+        (
+            pieza["Código_pieza"],
+            pieza["Nombre"],
+            pieza["Precio"]
+        )
+        for pieza in piezas
+    ])
+
+    cursor.executemany("""
+        INSERT INTO Producto
+        VALUES (?, ?, ?, ?)
+    """,
+    [
+        (
+            producto["Id_producto"],
+            producto["Nombre"],
+            producto["Color"],
+            producto["Código_categoria"]
+        )
+        for producto in productos
+    ])
+
+    cursor.executemany("""
+        INSERT INTO Mis_pedidos
+        (Id_pedido, Fecha, Id_producto, Cantidad, Id_proveedor)
+        VALUES(?, ?, ?, ?, ?)
+    """,
+    [
+        (
+            pedido["Id_pedido"],
+            pedido["Fecha"],
+            pedido["Id_producto"],
+            pedido["Cantidad"],
+            pedido["Id_proveedor"]
+        )
+        for pedido in pedidos
+    ])
+
+    cursor.executemany("""
+        INSERT INTO Stock
+        (Id_pedido, Código_pieza)
+        VALUES (?, ?)
+    """,
+    [
+        (
+            almacen["Id_pedido"],
+            almacen["Código_pieza"]
+        )
+        for almacen in stock
+    ])
+
+    conexion.commit()
+    conexion.close()
+
+# Comprobamos que todo se haya insertado correctamente 
+def comprobar_insercion():
+    conexion = sqlite3.connect("data/shoppy.db")
+    cursor = conexion.cursor()
+
+    tablas = {
+        "Proveedor": 30,
+        "Categoría": 6,
+        "Pieza": 100,
+        "Producto": 20,
+        "Mis_pedidos": 30,
+        "Stock": 3000
+    }
+
+    for tabla, cantidad_esperada in tablas.items():
+        cursor.execute(f"SELECT COUNT(*) FROM [{tabla}]")
+        resultado = cursor.fetchone()
+
+        if resultado[0] == cantidad_esperada:
+            print(f"{tabla}: cantidad correcta")    
+        else:
+            print(f"{tabla}: ERROR en la cantidad de registros")
+
+    conexion.close()
+    
 
 # Creamos una instancia de Faker configurandolo en la region española, dejamos una semilla fija
 # para poder repodrucir los resultados.
@@ -363,7 +501,20 @@ lista_piezas = generar_piezas()
 lista_pedidos = generar_pedidos(lista_productos, lista_proveedores)
 lista_stock = generar_stock(lista_pedidos, lista_piezas)
 
-if validar_referencias(lista_proveedores, lista_categorias, lista_productos, lista_pedidos, lista_piezas, lista_stock):
+datos_validos = validar_referencias(
+    lista_proveedores,
+    lista_categorias,
+    lista_productos,
+    lista_pedidos,
+    lista_piezas,
+    lista_stock
+)
+
+if datos_validos:
     print("Todas las referencias son correctas")
+    crear_base_datos()
+    insertar_datos(lista_proveedores, lista_categorias, lista_piezas, lista_productos, lista_pedidos, lista_stock)
+    comprobar_insercion()
+    
 else:
     print("Se encontraron errores en las referencias")
