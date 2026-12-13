@@ -15,8 +15,8 @@ IA escribe partes y las adaptamos · **3** casi todo lo escribe la IA.
 | Parte | Responsable | Nivel de IA (0-3) | Nº de prompts | ¿Podríais repetirlo sin IA? |
 |---|---|---:|---|---|
 | I · Murder Mystery | Scrum Master (Javier) | 1 | 1; Se utilizó para mejorar la redacción de las respuestas y el entendimiento del ejercicio| Si |
-| II · Diseño del modelo | Dev 1 (Micaela) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
-| II · Esquema SQL | Dev 1 (Micaela) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
+| II · Diseño del modelo | Dev 1 (Micaela) | 1 | 2; Se utilizó para verificar si las uniones de cada columna reflejaba la relación que quise y para resolución de conflicto al ejecutar la creación de bd | Si |
+| II · Esquema SQL | Dev 1 (Micaela) | 1 | 1; Se utilizó para verificación de corrección. | Si |
 | II · Datos sintéticos y tests | Dev 2 (Samuel) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
 | III · BigQuery | Dev 3 (Anisia) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
 | README y documentación | Scrum Master (Javier) | 1 | 1; para mejorar el formato en md | Si |
@@ -67,7 +67,27 @@ Cuando la PR esté mergeada, actualiza tu rama de documentación con lo último 
   ficheros de las Partes II y III estén integrados.
 - **Decisión propia:** no se inventaron datos, unicamente se dió el formato correcto.
 
-## Partes II y III
+
+### Prompt 1 y 2 . Diseño del modelo
+
+- **Objetivo:** Verificar como mostrar reflejado en las líneas que unen las columnas, la relación entre ellas.
+- **Prompt:** Muéstrame y explica qué símbolos se usan en los extremos de las líneas para plasmar en un esquema las reaciones entre las columnas.
+- **Respuesta relevante:** imagen que explicaba una línea vertical para uno, un círculo para 0, tres líneas para múltiple...
+- **Cambios:** Se obtubo la herramienta para ejecutarlo.
+- **Comprobación:** El otro prompt se utilizó con la captura del error pidiendo una explicación de porqué sucedía.
+- **Decisión propia:** decisión propia.
+
+### Prompt 1 . Esquema SQL
+
+- **Objetivo:** Verificar si el código estaba bien o si rompería algo.
+- **Prompt:** Corrige el código (se pega lo realizado) y verifica si romperá algo si lo inserto tal cual en el trabajo.
+- **Respuesta relevante:** Muestra la fata de una "," y el ";" del final. Propone un cambio (que lo ignoré)
+- **Cambios:** Se colocan los signos.
+- **Comprobación:** 
+- **Decisión propia:** decisión propia.
+
+
+## Parte III
 
 Los responsables de estas partes deben añadir aquí cada uso relevante de IA
 siguiendo este formato:
