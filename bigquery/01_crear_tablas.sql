@@ -1,5 +1,4 @@
 
-
 -- Proyecto: Shoppy
 -- Parte III: BigQuery
 -- Claves primarias y relaciones del modelo

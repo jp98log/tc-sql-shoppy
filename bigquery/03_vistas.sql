@@ -1,4 +1,4 @@
-
+```sql
 -- 1. Detalle de piezas recibidas
 CREATE OR REPLACE VIEW `shoppy_dataset.vw_suministros_detalle` AS
 SELECT
@@ -13,9 +13,15 @@ SELECT
     pi.Nombre AS pieza,
     prod.Color AS color,
     cat.Nombre AS categoria,
-    IF(st.Código_pieza IS NULL, 0, 1) AS cantidad,
+    CASE
+        WHEN st.Código_pieza IS NULL THEN 0
+        ELSE 1
+    END AS cantidad,
     pi.Precio AS precio,
-    IF(st.Código_pieza IS NULL, 0, pi.Precio) AS importe
+    CASE
+        WHEN st.Código_pieza IS NULL THEN 0
+        ELSE pi.Precio
+    END AS importe
 FROM `shoppy_dataset.Mis_pedidos` AS mp
 JOIN `shoppy_dataset.Proveedor` AS pr
     ON mp.Id_proveedor = pr.Id_proveedor
@@ -61,5 +67,5 @@ GROUP BY
     pieza,
     categoria
 HAVING COUNT(DISTINCT id_proveedor) = 1;
-
+```
 
