@@ -17,7 +17,7 @@ IA escribe partes y las adaptamos · **3** casi todo lo escribe la IA.
 | I · Murder Mystery | Scrum Master (Javier) | 1 | 1; Se utilizó para mejorar la redacción de las respuestas y el entendimiento del ejercicio| Si |
 | II · Diseño del modelo | Dev 1 (Micaela) | 1 | 2; Se utilizó para verificar si las uniones de cada columna reflejaba la relación que quise y para resolución de conflicto al ejecutar la creación de bd | Si |
 | II · Esquema SQL | Dev 1 (Micaela) | 1 | 1; Se utilizó para verificación de corrección. | Si |
-| II · Datos sintéticos y tests | Dev 2 (Samuel) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
+| II · Datos sintéticos y tests | Dev 2 (Samuel) | 2 | 2; Se utilizo para hacer pruebas de calidad y errores encontrados, mas ducomentacion | Si |
 | III · BigQuery | Dev 3 (Anisia) | Pendiente de confirmar | Pendiente de confirmar | Pendiente de confirmar |
 | README y documentación | Scrum Master (Javier) | 1 | 1; para mejorar el formato en md | Si |
 
@@ -86,6 +86,26 @@ Cuando la PR esté mergeada, actualiza tu rama de documentación con lo último 
 - **Comprobación:** 
 - **Decisión propia:** decisión propia.
 
+
+
+### Parte II - Datos Sintéticos y tests · Prompt 1
+
+- **Objetivo:** Entender la capacidad de Faker que datos podia generar y cuales no, como podia usarlo.
+- **Prompt:** Dame una guia de la libreria Faker, ya que estoy haciendo un generador de datos con los siguientes requisitos (cantidad de proveedores, stock, productos, etc).
+- **Respuesta relevante:** Me adjunto una guia de las funciones de Faker y sus capacidades, tambien me recomendo ciertas formas de generar el codigo y le pedi ademas una forma de no crear varias bases de datos mientras hacia pruebas (cosa que suelo ir probando todo el tiempo).
+- **Cambios:** Varias veces me sugeria hacer varios codigos o funciones por separado cuando las podia agrupar o simplificar.
+- **Comprobación:** cómo verificasteis que funcionaba: test de calidad
+- **Decisión propia:** Use el codigo para eliminar la base si ya existia para no estarla creando cada vez que hacia una prueba, agrupe varias funciones para tratar de hacerlo mas legible.
+
+
+### Parte II - Datos Sintéticos y tests · Prompt 2
+
+- **Objetivo:** La generacion de pruebas de calidad.
+- **Prompt:** Tengo que realizar unas pruebas de calidad sobre el programa de generador de datos teniendo en cuenta las limitaciones de que solo debe existir (tal cantidad de proveedores, stock, productos, etc).
+- **Respuesta relevante:** Me comento de realizar un archivo .py ademas del .sql para correr ahi todos los procesos e ir filtrando y ver los errores que podia conseguir, use el codigo completo del .py para correr las pruebas.
+- **Cambios:** Aca tuve muchos problemas con las tildes en los nombres de las tablas y columnas, esto fue uno de mis mayores problemas ya que me demoro bastante, tambien use un cambio que me sugirio en el Test 14 ya que me devolvia todos los productos cuando en verdad queria saber que no hubiera se hubiera generado vacio
+- **Comprobación:** cómo verificasteis que funcionaba: test de calidad
+- **Decisión propia:** Use la recomendacion de cambiar la consulta del Test 14
 
 ## Parte III
 
