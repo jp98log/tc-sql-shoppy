@@ -4,7 +4,7 @@ Este registro describe cómo se ha usado la IA en el proyecto. Cada responsable 
 completar y verificar su propia sección. No se deben incluir datos personales,
 credenciales, tokens ni información privada del proyecto.
 
-**Grupo:** Grupo 7
+**Grupo:** Grupo 5
 **Herramienta observada en este registro:** asistente de IA de gemini
 
 ## Resumen por parte
