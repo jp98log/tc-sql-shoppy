@@ -27,7 +27,16 @@ FROM `shoppy.vw_riesgo_proveedor_unico`
 ORDER BY unidades_totales DESC
 LIMIT 10;
 
-
+-- 4. Diez piezas con más días sin suministro
+WITH ultimos AS (
+    SELECT
+        id_pieza,
+        pieza,
+        categoria,
+        MAX(fecha) AS ultimo_suministro
+    FROM `shoppy.vw_suministros_detalle`
+    GROUP BY id_pieza, pieza, categoria
+)
 SELECT
     pieza,
     categoria,
@@ -37,18 +46,10 @@ SELECT
         ultimo_suministro,
         DAY
     ) AS dias_sin_suministro
-FROM (
-    SELECT
-        id_pieza,
-        pieza,
-        categoria,
-        MAX(fecha) AS ultimo_suministro
-    FROM `shoppy.vw_suministros_detalle`
-    GROUP BY id_pieza, pieza, categoria
-)
+FROM ultimos
 ORDER BY dias_sin_suministro DESC
-LIMIT 10
-;
+LIMIT 10;
+
 
 -- 5. Proveedor principal de cada categoría
 SELECT
