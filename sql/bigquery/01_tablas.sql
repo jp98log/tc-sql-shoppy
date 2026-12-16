@@ -61,4 +61,3 @@ CREATE OR REPLACE TABLE `shoppy.Stock` (
         REFERENCES `shoppy.Pieza` (`Código_pieza`)
         NOT ENFORCED
 );
-```
